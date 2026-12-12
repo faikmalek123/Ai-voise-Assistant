@@ -5,8 +5,18 @@ import pyttsx3
 import webbrowser
 import datetime
 
-engine = pyttsx3.init()
-engine.setProperty("rate", 150)
+from gtts import gTTS
+import streamlit as st
+import tempfile
+
+def speak(text):
+    tts = gTTS(text=text, lang="en")
+
+    with tempfile.NamedTemporaryFile(
+        delete=False, suffix=".mp3"
+    ) as audio_file:
+        tts.save(audio_file.name)
+        st.audio(audio_file.name, format="audio/mp3")
 
 recognizer = sr.Recognizer()
 
